@@ -3172,6 +3172,17 @@ function onReady(fn){
       var LABEL_OVERRIDES = {
         // "e2e-produktionsanalyse": "E2E Produktionsanalyse"
       };
+
+      /* Feste Schreibweisen für Abkürzungen – Vergleich als ganzes Wort (Kleinbuchstaben).
+         Erweiterbar: { slug-wort: "Schreibweise" } */
+      var ACRONYMS = {
+        sap:    "SAP",    hr:     "HR",     it:     "IT",
+        ai:     "AI",     ki:     "KI",     bpo:    "BPO",
+        ams:    "AMS",    avv:    "AVV",    nis2:   "NIS-2",
+        s4hana: "S/4HANA", btp:  "BTP",    erp:    "ERP",
+        crm:    "CRM",    m365:  "M365",   faq:    "FAQ"
+      };
+
       var LANG_CODES = ["de", "en"];
       var START_LABEL = { de: "Start", en: "Start" };
       var GENERIC_LABELS = ["übersicht", "overview", "start", "home"];
@@ -3257,9 +3268,10 @@ function onReady(fn){
       }
 
       function prettify(slug) {
-        return slug.replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) {
-          return c.toUpperCase();
-        });
+        return slug.replace(/[-_]+/g, " ").split(" ").map(function (word) {
+          var lower = word.toLowerCase();
+          return ACRONYMS[lower] || (word.charAt(0).toUpperCase() + word.slice(1));
+        }).join(" ");
       }
 
       function labelFor(slug) {
