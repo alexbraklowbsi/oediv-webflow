@@ -1311,3 +1311,8 @@ p.details-old-version {
 .expert-teaser-wrapper-pillar > :empty { display: none; }
 .expert-teaser-wrapper-pillar .w-embed::before,
 .expert-teaser-wrapper-pillar .w-embed::after { content: none; display: none; }
+
+/* Breadcrumbs mobil: nur die letzten beiden Ebenen */
+@media (max-width: 767px) {
+  .breadcrumb-wrapper [data-crumb-collapse] { display: none !important; }
+}

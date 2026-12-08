@@ -3356,14 +3356,20 @@ function onReady(fn){
         wrapper.innerHTML = "";
 
         crumbs.forEach(function (crumb, i) {
-          if (i > 0 && sepClone) wrapper.appendChild(sepClone.cloneNode(true));
+          var n = crumbs.length;
+
+          if (i > 0 && sepClone) {
+            var sep = sepClone.cloneNode(true);
+            if (i <= n - 2) sep.setAttribute("data-crumb-collapse", "");
+            wrapper.appendChild(sep);
+          }
 
           var node = linkBase.cloneNode(true);
           node.classList.remove("active");
           node.removeAttribute("aria-current");
           node.textContent = crumb.label;
 
-          if (i === crumbs.length - 1) {
+          if (i === n - 1) {
             node.classList.add("active");
             node.setAttribute("aria-current", "page");
             node.removeAttribute("href");
@@ -3371,6 +3377,7 @@ function onReady(fn){
             node.setAttribute("href", crumb.href);
           }
 
+          if (i <= n - 3) node.setAttribute("data-crumb-collapse", "");
           wrapper.appendChild(node);
         });
       });
