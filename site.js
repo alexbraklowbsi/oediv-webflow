@@ -6171,3 +6171,22 @@ function onReady(fn){
     }
   });
 })();
+
+/* =========================================================
+   Cookie-Einstellungen öffnen
+   - Link/Button mit [data-cookie-settings] öffnet den Cookiebot-Dialog
+   - kein javascript:-href nötig (CSP-freundlich)
+   ========================================================= */
+(function () {
+  onReady(function () {
+    "use strict";
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-cookie-settings]");
+      if (!el) return;
+      e.preventDefault();
+      if (window.Cookiebot && typeof window.Cookiebot.renew === "function") {
+        window.Cookiebot.renew();
+      }
+    });
+  });
+})();
