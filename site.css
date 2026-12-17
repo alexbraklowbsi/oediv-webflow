@@ -1373,3 +1373,7 @@ p.details-old-version {
   .std-table-scroll th,
   .std-table-scroll td { padding: .625rem .75rem; }
 }
+
+/* Fix: Rich-Text in Flex-Containern (z. B. News-Detail .article-copy-wrapper)
+   darf nicht auf die Mindestbreite breiter Inhalte (Tabellen) wachsen */
+.std-richtext { min-width: 0; }
